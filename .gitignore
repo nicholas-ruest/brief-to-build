@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+web/src/wasm/
+test-results/
+playwright-report/
+evidence/
+.claude-flow/
+.claude/
+.swarm/

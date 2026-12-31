@@ -1,0 +1,382 @@
+[
+  {
+    "brief": "Subject: the clinic booking thing\n\nHi all, Right now our two receptionists take every appointment by phone, and Mondays are brutal. What I really want is for patients to be able to sort out their own visits without ringing us. We'll need a page where they pick a vet, a time slot and the reason for the visit. Please send a text reminder the day before. I don't think we should touch payments in this round. Not sure if new clients should be allowed to book surgery consults online or only by phone\n\nthanks",
+    "expect": [
+      {
+        "text": "Right now our two receptionists take every appointment by phone, and Mondays are brutal",
+        "bucket": "note"
+      },
+      {
+        "text": "What I really want is for patients to be able to sort out their own visits without ringing us",
+        "bucket": "goal"
+      },
+      {
+        "text": "We'll need a page where they pick a vet, a time slot and the reason for the visit",
+        "bucket": "work"
+      },
+      {
+        "text": "Please send a text reminder the day before",
+        "bucket": "work"
+      },
+      {
+        "text": "I don't think we should touch payments in this round",
+        "bucket": "out"
+      },
+      {
+        "text": "Not sure if new clients should be allowed to book surgery consults online or only by phone",
+        "bucket": "question"
+      }
+    ]
+  },
+  {
+    "brief": "## Warehouse pick app - notes from Tuesday\n\n- Goal: cut mis-picks roughly in half before peak season.\n- Scanner screen has to show the bin location in huge type.\n- Add a loud buzz when the wrong SKU gets scanned.\n- The handhelds are about five years old and drop wifi near the loading dock.\n\n## Other stuff\n- Queue scans locally and sync once the connection comes back.\n- Voice picking can wait until next year.\n- Somebody has to decide whether temps get their own logins?",
+    "expect": [
+      {
+        "text": "cut mis-picks roughly in half before peak season",
+        "bucket": "goal"
+      },
+      {
+        "text": "Scanner screen has to show the bin location in huge type",
+        "bucket": "work"
+      },
+      {
+        "text": "Add a loud buzz when the wrong SKU gets scanned",
+        "bucket": "work"
+      },
+      {
+        "text": "The handhelds are about five years old and drop wifi near the loading dock",
+        "bucket": "note"
+      },
+      {
+        "text": "Queue scans locally and sync once the connection comes back",
+        "bucket": "work"
+      },
+      {
+        "text": "Voice picking can wait until next year",
+        "bucket": "out"
+      },
+      {
+        "text": "Somebody has to decide whether temps get their own logins?",
+        "bucket": "question"
+      }
+    ]
+  },
+  {
+    "brief": "Our food bank volunteers currently sign up on a paper sheet taped to the fridge. I'd love to never again find out on the morning that nobody is coming to drive the van. So build a simple shift calendar people can claim slots on from their phones. Coordinators need to see gaps for the coming fortnight at a glance. We are not trying to track donations or stock with this. I keep going back and forth on whether under-18s can sign up without a parent confirming.",
+    "expect": [
+      {
+        "text": "Our food bank volunteers currently sign up on a paper sheet taped to the fridge",
+        "bucket": "note"
+      },
+      {
+        "text": "I'd love to never again find out on the morning that nobody is coming to drive the van",
+        "bucket": "goal"
+      },
+      {
+        "text": "So build a simple shift calendar people can claim slots on from their phones",
+        "bucket": "work"
+      },
+      {
+        "text": "Coordinators need to see gaps for the coming fortnight at a glance",
+        "bucket": "work"
+      },
+      {
+        "text": "We are not trying to track donations or stock with this",
+        "bucket": "out"
+      },
+      {
+        "text": "I keep going back and forth on whether under-18s can sign up without a parent confirming",
+        "bucket": "question"
+      }
+    ]
+  },
+  {
+    "brief": "Meeting recap (library self-checkout)\n\n* Patrons should be in and out in under a minute\n* Kiosk reads the barcode on the card and on each book\n* Print or email a due-date slip\n* No need to handle fines at the kiosk\n* The catalogue vendor only exposes a nightly CSV export\n* Write an importer for that file\n* Do we block checkout for accounts with overdue items?\n* DVDs have security cases that staff unlock by hand",
+    "expect": [
+      {
+        "text": "Patrons should be in and out in under a minute",
+        "bucket": "goal"
+      },
+      {
+        "text": "Kiosk reads the barcode on the card and on each book",
+        "bucket": "work"
+      },
+      {
+        "text": "Print or email a due-date slip",
+        "bucket": "work"
+      },
+      {
+        "text": "No need to handle fines at the kiosk",
+        "bucket": "out"
+      },
+      {
+        "text": "The catalogue vendor only exposes a nightly CSV export",
+        "bucket": "note"
+      },
+      {
+        "text": "Write an importer for that file",
+        "bucket": "work"
+      },
+      {
+        "text": "Do we block checkout for accounts with overdue items?",
+        "bucket": "question"
+      },
+      {
+        "text": "DVDs have security cases that staff unlock by hand",
+        "bucket": "note"
+      }
+    ]
+  },
+  {
+    "brief": "Hey, following up on our chat about the gym.\n\nMembers keep drifting away after about three months and we want them to stick around. I'm picturing a little streak tracker inside the existing member app. It should nudge someone if they haven't checked in for ten days. Please don't build any social feed or leaderboards. Front desk already scans everyone in at the door. Whether the nudge comes as email or push is your call or Dana-in-marketing's, we haven't settled it. Nutrition plans might be nice someday but definitely not now.",
+    "expect": [
+      {
+        "text": "Members keep drifting away after about three months and we want them to stick around",
+        "bucket": "goal"
+      },
+      {
+        "text": "I'm picturing a little streak tracker inside the existing member app",
+        "bucket": "work"
+      },
+      {
+        "text": "It should nudge someone if they haven't checked in for ten days",
+        "bucket": "work"
+      },
+      {
+        "text": "Please don't build any social feed or leaderboards",
+        "bucket": "out"
+      },
+      {
+        "text": "Front desk already scans everyone in at the door",
+        "bucket": "note"
+      },
+      {
+        "text": "Whether the nudge comes as email or push is your call or Dana-in-marketing's, we haven't settled it",
+        "bucket": "question"
+      },
+      {
+        "text": "Nutrition plans might be nice someday but definitely not now",
+        "bucket": "out"
+      }
+    ]
+  },
+  {
+    "brief": "# Permit portal\n\n## Background\nThe town receives around 40 building permit applications a week, mostly as scanned PDFs by email. Applicants phone constantly to ask where their paperwork is.\n\n## Asks\n- Give each applicant a status page they can check themselves\n- Clerks must be able to flag a missing document and have the applicant told automatically\n- Success looks like far fewer of those phone calls\n\n## Parking lot\n- Online fee payment is deferred until finance picks a processor\n- Unclear how long we're legally required to keep rejected applications",
+    "expect": [
+      {
+        "text": "The town receives around 40 building permit applications a week, mostly as scanned PDFs by email",
+        "bucket": "note"
+      },
+      {
+        "text": "Applicants phone constantly to ask where their paperwork is",
+        "bucket": "note"
+      },
+      {
+        "text": "Give each applicant a status page they can check themselves",
+        "bucket": "work"
+      },
+      {
+        "text": "Clerks must be able to flag a missing document and have the applicant told automatically",
+        "bucket": "work"
+      },
+      {
+        "text": "Success looks like far fewer of those phone calls",
+        "bucket": "goal"
+      },
+      {
+        "text": "Online fee payment is deferred until finance picks a processor",
+        "bucket": "out"
+      },
+      {
+        "text": "Unclear how long we're legally required to keep rejected applications",
+        "bucket": "question"
+      }
+    ]
+  },
+  {
+    "brief": "fwd from the bakery: we waste a shocking amount of sourdough every week\nthe dream is to bake close to what actually sells\ncould you pull the last year of till data into a forecast per product per weekday\nmorning crew wants a one-page bake sheet printed by 4am\nleave the wholesale orders out of it, Priya-type spreadsheets handle those fine\nshould bank holidays be treated like sundays or something else entirely",
+    "expect": [
+      {
+        "text": "fwd from the bakery: we waste a shocking amount of sourdough every week",
+        "bucket": "note"
+      },
+      {
+        "text": "the dream is to bake close to what actually sells",
+        "bucket": "goal"
+      },
+      {
+        "text": "could you pull the last year of till data into a forecast per product per weekday",
+        "bucket": "work"
+      },
+      {
+        "text": "morning crew wants a one-page bake sheet printed by 4am",
+        "bucket": "work"
+      },
+      {
+        "text": "leave the wholesale orders out of it, Priya-type spreadsheets handle those fine",
+        "bucket": "out"
+      },
+      {
+        "text": "should bank holidays be treated like sundays or something else entirely",
+        "bucket": "question"
+      }
+    ]
+  },
+  {
+    "brief": "Tenant maintenance requests - rough brief\n\n1. Tenants report a fault with a photo from their phone.\n2. Nothing should ever fall through the cracks the way the boiler complaint did in January.\n3. Auto-assign plumbing jobs to our usual contractor.\n4. This is not a rent portal.\n5. Roughly a third of residents don't read English comfortably.\n6. So the form needs picture icons and a Spanish version.\n7. Maybe contractors get a login, maybe they just get an email - I honestly don't know yet.",
+    "expect": [
+      {
+        "text": "Tenants report a fault with a photo from their phone",
+        "bucket": "work"
+      },
+      {
+        "text": "Nothing should ever fall through the cracks the way the boiler complaint did in January",
+        "bucket": "goal"
+      },
+      {
+        "text": "Auto-assign plumbing jobs to our usual contractor",
+        "bucket": "work"
+      },
+      {
+        "text": "This is not a rent portal",
+        "bucket": "out"
+      },
+      {
+        "text": "Roughly a third of residents don't read English comfortably",
+        "bucket": "note"
+      },
+      {
+        "text": "So the form needs picture icons and a Spanish version",
+        "bucket": "work"
+      },
+      {
+        "text": "Maybe contractors get a login, maybe they just get an email - I honestly don't know yet",
+        "bucket": "question"
+      }
+    ]
+  },
+  {
+    "brief": "From: events team\n\nFor the spring conference we want check-in lines gone within fifteen minutes of doors opening. Attendees get a QR code in their confirmation and volunteers scan it. Badges print on the spot. Last year the venue internet died for two hours. It therefore can't depend on being online. Session-level attendance tracking isn't something we're after.",
+    "expect": [
+      {
+        "text": "For the spring conference we want check-in lines gone within fifteen minutes of doors opening",
+        "bucket": "goal"
+      },
+      {
+        "text": "Attendees get a QR code in their confirmation and volunteers scan it",
+        "bucket": "work"
+      },
+      {
+        "text": "Badges print on the spot",
+        "bucket": "work"
+      },
+      {
+        "text": "Last year the venue internet died for two hours",
+        "bucket": "note"
+      },
+      {
+        "text": "It therefore can't depend on being online",
+        "bucket": "work"
+      },
+      {
+        "text": "Session-level attendance tracking isn't something we're after",
+        "bucket": "out"
+      }
+    ]
+  },
+  {
+    "brief": "notes - language tutoring site\n\n- tutors are spread over 9 time zones\n- students book and reschedule lessons without the back-and-forth on chat\n- overall we want tutors spending their time teaching, not doing admin\n- we won't be building our own video calling\n- open item: refund or credit when a tutor cancels late\n- show all times in the viewer's local zone",
+    "expect": [
+      {
+        "text": "tutors are spread over 9 time zones",
+        "bucket": "note"
+      },
+      {
+        "text": "students book and reschedule lessons without the back-and-forth on chat",
+        "bucket": "work"
+      },
+      {
+        "text": "overall we want tutors spending their time teaching, not doing admin",
+        "bucket": "goal"
+      },
+      {
+        "text": "we won't be building our own video calling",
+        "bucket": "out"
+      },
+      {
+        "text": "refund or credit when a tutor cancels late",
+        "bucket": "question"
+      },
+      {
+        "text": "show all times in the viewer's local zone",
+        "bucket": "work"
+      }
+    ]
+  },
+  {
+    "brief": "Quick one about the orchard sensors. We lost most of the apricots to a frost nobody saw coming. I never want to sleep through a freeze again. Wire the temperature probes into something that phones me when it drops near zero. A graph of the last few nights would help too. Don't bother with irrigation control, that's a separate headache. I suppose the threshold could differ per block, but I'd want the agronomist to weigh in first. Mobile signal is patchy in the lower field.",
+    "expect": [
+      {
+        "text": "We lost most of the apricots to a frost nobody saw coming",
+        "bucket": "note"
+      },
+      {
+        "text": "I never want to sleep through a freeze again",
+        "bucket": "goal"
+      },
+      {
+        "text": "Wire the temperature probes into something that phones me when it drops near zero",
+        "bucket": "work"
+      },
+      {
+        "text": "A graph of the last few nights would help too",
+        "bucket": "work"
+      },
+      {
+        "text": "Don't bother with irrigation control, that's a separate headache",
+        "bucket": "out"
+      },
+      {
+        "text": "I suppose the threshold could differ per block, but I'd want the agronomist to weigh in first",
+        "bucket": "question"
+      },
+      {
+        "text": "Mobile signal is patchy in the lower field",
+        "bucket": "note"
+      }
+    ]
+  },
+  {
+    "brief": "### Museum audio guide refresh\n\nThe rented handsets are dying and we can't get replacements. Visitors should be able to enjoy the tour on whatever phone is in their pocket.\n\n- Web app, type the exhibit number, hear the clip\n- Include transcripts for every track\n- Native app store releases are off the table\n- Who records the French narration is still up in the air\n- Large-text mode, please",
+    "expect": [
+      {
+        "text": "The rented handsets are dying and we can't get replacements",
+        "bucket": "note"
+      },
+      {
+        "text": "Visitors should be able to enjoy the tour on whatever phone is in their pocket",
+        "bucket": "goal"
+      },
+      {
+        "text": "Web app, type the exhibit number, hear the clip",
+        "bucket": "work"
+      },
+      {
+        "text": "Include transcripts for every track",
+        "bucket": "work"
+      },
+      {
+        "text": "Native app store releases are off the table",
+        "bucket": "out"
+      },
+      {
+        "text": "Who records the French narration is still up in the air",
+        "bucket": "question"
+      },
+      {
+        "text": "Large-text mode, please",
+        "bucket": "work"
+      }
+    ]
+  }
+]

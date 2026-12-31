@@ -1,0 +1,17 @@
+[package]
+name = "btb-graph"
+description = "Dependency ordering over ruvector-dag"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+btb-model.workspace = true
+ruvector-dag.workspace = true
+serde.workspace = true
+ts-rs.workspace = true

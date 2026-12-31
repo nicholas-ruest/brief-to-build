@@ -1,0 +1,15 @@
+[package]
+name = "btb-model"
+description = "Plan aggregate, identifiers and input limits for Brief to Build"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+ts-rs.workspace = true

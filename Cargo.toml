@@ -1,0 +1,40 @@
+[workspace]
+members = [
+  "crates/btb-model",
+  "crates/btb-intake",
+  "crates/btb-graph",
+  "crates/btb-review",
+  "crates/btb-packet",
+  "crates/btb-workspace",
+  "crates/btb-wasm",
+]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/nicholas-ruest/brief-to-build"
+rust-version = "1.90"
+
+[workspace.dependencies]
+btb-model = { path = "crates/btb-model", version = "1.0.0" }
+btb-intake = { path = "crates/btb-intake", version = "1.0.0" }
+btb-graph = { path = "crates/btb-graph", version = "1.0.0" }
+btb-review = { path = "crates/btb-review", version = "1.0.0" }
+btb-packet = { path = "crates/btb-packet", version = "1.0.0" }
+btb-workspace = { path = "crates/btb-workspace", version = "1.0.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ts-rs = { version = "=11.1.0", features = ["no-serde-warnings"] }
+ruvector-dag = { version = "=2.3.0", default-features = false, features = ["wasm"] }
+wasm-bindgen = "=0.2.132"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
