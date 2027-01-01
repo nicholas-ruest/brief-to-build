@@ -1,0 +1,64 @@
+{
+  "schema": "brief-to-build/plan",
+  "version": 1,
+  "status": "ready",
+  "plan": {
+    "title": "Record validation",
+    "brief": "Goal: catch invalid records before import.\nWe need a validator for empty record IDs.\nNo database changes.\n",
+    "goals": [
+      {
+        "id": "G1",
+        "text": "catch invalid records before import"
+      }
+    ],
+    "scope_in": [
+      {
+        "id": "S2",
+        "text": "We need a validator for empty record IDs"
+      }
+    ],
+    "scope_out": [
+      {
+        "id": "X4",
+        "text": "No database changes"
+      }
+    ],
+    "notes": [],
+    "decisions": [],
+    "deliverables": [
+      {
+        "id": "D3",
+        "title": "A validator for empty record IDs",
+        "priority": "should",
+        "depends_on": [],
+        "covers": [
+          "S2"
+        ],
+        "criteria": [
+          {
+            "statement": "Reject an empty record ID",
+            "evidence": "Regression test returns the missing-ID error for an empty ID and accepts a valid ID"
+          }
+        ],
+        "agent_role": ""
+      }
+    ],
+    "changes": [],
+    "next_id": 4,
+    "agent_boundaries": {
+      "allowed_changes": [
+        "path:src/validator.rs",
+        "path:tests/validation/"
+      ],
+      "forbidden_actions": [
+        "Changing persisted records"
+      ],
+      "stop_and_ask": [
+        "Validation would require a database migration"
+      ]
+    }
+  },
+  "build_order": [
+    "D3"
+  ]
+}

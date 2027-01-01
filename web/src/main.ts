@@ -59,7 +59,7 @@ function intake(): HTMLElement {
       'div',
       { class: 'entry' },
       h('h1', {}, 'Brief to Build'),
-      h('p', { class: 'standfirst' }, 'Paste a messy brief. Leave with a handoff an implementer can follow.'),
+      h('p', { class: 'standfirst' }, 'Edit the plan your coding agent reads before it changes the repository.'),
       h('label', { class: 'field' }, h('span', { class: 'label' }, 'Project name'), h('input', { id: 'intake-title', type: 'text', maxlength: 2000, value: value('intake-title') })),
       h('label', { class: 'field' }, h('span', { class: 'label' }, 'Your brief'), h('textarea', { id: 'intake-brief', rows: 9, class: 'sheet', value: value('intake-brief'), placeholder: 'Paste the email, notes or ticket. Headings such as “Goals:” and “Out of scope:” help, but are not required.' })),
       h(
@@ -137,7 +137,7 @@ function workspace(): HTMLElement {
           'handoff',
           '07',
           'Agent handoff',
-          view.ready ? 'Goals, boundaries, order and acceptance in one Markdown packet.' : 'Locked until every blocking item is resolved. JSON export of the draft is always available.',
+          view.ready ? 'Save the JSON as .btb/plan.json in your repository for the agent CLI. Use Markdown for a readable copy.' : 'Locked until every blocking item is resolved. JSON export of the draft is always available.',
           h(
             'div',
             { class: 'actions' },

@@ -4,7 +4,7 @@ import { h } from './dom';
 import { chapter } from './ui';
 
 const LISTS: [keyof AgentBoundaries, string, string][] = [
-  ['allowed_changes', 'Allowed change areas', 'Paths or resources, one per line'],
+  ['allowed_changes', 'Allowed change areas', 'path:src/validator.rs or path:tests/validation/'],
   ['forbidden_actions', 'Forbidden actions', 'One per line'],
   ['stop_and_ask', 'Stop and ask when', 'One condition per line'],
 ];
@@ -15,7 +15,7 @@ export function agentBoundaries(view: View): HTMLElement {
     'agent',
     '',
     'Agent operating boundaries',
-    'Optional. These instructions are a handoff, not an enforced sandbox: they do not restrict what an agent can technically do.',
+    'Use path: entries for files or directories the CLI may accept in a staged change. End directories with /. The agent follows written action limits and stop conditions.',
     h(
       'div',
       { class: 'agent-lists' },

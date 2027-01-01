@@ -2,6 +2,9 @@
 
 ```mermaid
 flowchart LR
+  Agent --> CLI[btb-cli]
+  CLI --> Index[Git HEAD and staged paths]
+  CLI --> I & P & R & G
   UI[web: strict TypeScript presentation] -- JSON command --> WASM[btb-wasm]
   WASM -- JSON view --> UI
   WASM --> W[btb-workspace]
@@ -16,6 +19,7 @@ flowchart LR
 
 | Crate | Owns | Tests |
 | --- | --- | --- |
+| `btb-cli` | committed contract, task preflight, proposed and staged path checks | real Git repository and process exit codes |
 | `btb-model` | plan aggregate, identifiers, limits | unit |
 | `btb-intake` | brief triage | unit, held-out benchmark |
 | `btb-graph` | dependency order, cycles, missing links | unit |
