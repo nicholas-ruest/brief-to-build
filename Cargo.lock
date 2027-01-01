@@ -59,6 +59,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "btb-cli"
+version = "1.0.0"
+dependencies = [
+ "btb-graph",
+ "btb-intake",
+ "btb-packet",
+ "btb-review",
+ "serde_json",
+]
+
+[[package]]
 name = "btb-graph"
 version = "1.0.0"
 dependencies = [

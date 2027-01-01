@@ -9,7 +9,7 @@ test('agent boundaries and role survive edit, undo and reload', async ({ page })
   await page.getByRole('button', { name: 'Draft the scope' }).click();
 
   const section = page.locator('#agent');
-  await expect(section).toContainText('not an enforced sandbox');
+  await expect(section).toContainText('path: entries');
   const allowed = section.getByLabel('Allowed change areas');
   const forbidden = section.getByLabel('Forbidden actions');
   const stop = section.getByLabel('Stop and ask when');

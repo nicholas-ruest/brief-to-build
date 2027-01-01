@@ -1,0 +1,7 @@
+#!/bin/sh
+# The assigning runner supplies the deliverable ID in the agent's environment.
+if [ -z "${BTB_TASK:-}" ]; then
+    echo "Set BTB_TASK to the assigned Brief to Build deliverable ID." >&2
+    exit 2
+fi
+exec btb check "$BTB_TASK"

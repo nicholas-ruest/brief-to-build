@@ -1,21 +1,37 @@
-# 📐 Brief to Build
+# Brief to Build
 
-**For product owners, before coding starts:** paste a messy project brief, turn it into scope you can review, close the open questions, and hand a coding agent a packet that says what to build, what to leave alone, in what order, and how each piece is proven.
+Brief to Build gives a coding agent a repository-local development contract. Before editing, the agent requests its assigned deliverable. Before committing, it checks the actual Git index against the committed plan. Both gates produce JSON and a process exit code for agent runners.
 
-[Live demo](https://nicholas-ruest.github.io/brief-to-build/) (available once the Pages deployment on `main` has succeeded)
+## Run it in an agent workspace
 
-![Intake screen with an example handoff](docs/screenshots/desktop-intake.png)
+Install the CLI from this checkout with `cargo install --locked --path crates/btb-cli`. In the target Git repository, commit an approved plan at `.btb/plan.json`. A runner can generate a draft with `btb draft "Project name" < brief.txt`, edit the versioned JSON directly, or import and export it in the [browser plan editor](https://nicholas-ruest.github.io/brief-to-build/). A draft needs explicit scope, acceptance criteria and allowed paths before work can start.
 
-## What you do with it
+The [example plan](examples/plan.json) assigns D3 to validate record IDs. Copy that file into a scratch repository as `.btb/plan.json` and commit it to try the complete loop. Merge the [agent instructions](examples/AGENTS.md) into the target repository’s AGENTS.md. For the example assignment, the loop is:
 
-1. Paste your own brief, or load the example.
-2. Correct the draft: goals, in scope, out of scope, open decisions, deliverables.
-3. Give every deliverable a priority, predecessors and measurable acceptance evidence.
-4. Clear the blockers: unanswered blocking questions, cycles, missing predecessors, uncovered or excluded scope, weak evidence.
-5. Optionally write what the agent may change, must not do, and when it must ask.
-6. Download the Markdown handoff, or the versioned JSON to reopen later.
+```sh
+btb start D3
+btb start D3 src/validator.rs tests/validation/empty_id.rs
+# Implement the task, run its tests and stage the intended files.
+btb check D3
+```
 
-The first draft comes from plain wording rules, not AI. It only sorts your sentences and invents no criteria or dependencies. It is a sorting aid: on unseen briefs it left many work sentences as notes for you to promote ([measured result](benchmarks/RESULT.md)).
+The first call returns the assignment. The second checks proposed repository-relative paths before any write. The last inspects what Git would actually commit. The agent returns the report and observed evidence to the assigning runner.
+
+| Exit | Runner action |
+| --- | --- |
+| 0 | Continue the selected operation. |
+| 1 | Stop and report the policy blockers in the JSON response. |
+| 2 | Stop and report an input, repository or invocation error. |
+
+For automatic checks on ordinary commits, the runner can install the [pre-commit hook](examples/hooks/pre-commit) in its agent checkout and launch the agent with `BTB_TASK=D3` in its environment. If the checkout already uses a hook, call the check from that hook. Keep contract maintenance in the assigning runner’s checkout.
+
+## What the gates check
+
+Both gates read the plan from Git HEAD, recompute readiness and require an explicit file policy. For dependent tasks the runner records accepted predecessor IDs in a committed JSON array at `.btb/accepted.json` (for example, `["D3"]`). Stage-only edits to either file cannot grant permission. The assigning runner owns both files and decides when evidence merits acceptance.
+
+In `allowed_changes`, use `path:relative/file` for one file and `path:relative/directory/` for descendants. Rules apply across the plan. Globs and traversal are rejected. Existing prose remains visible as instructions and grants no file access. The staged check includes additions, deletions and both sides of renames. An empty index change blocks submission.
+
+These are cooperative local gates. The runner must invoke them and protect the approved baseline. They do not intercept filesystem writes, execute acceptance commands, inspect the meaning of a diff or enforce prose restrictions on tools or network access.
 
 ## Integrations
 
@@ -25,31 +41,9 @@ The first draft comes from plain wording rules, not AI. It only sorts your sente
 
 There are **no enterprise runtime integrations** in this release. Other gaps are listed in [delivery gates](docs/delivery-gates.md).
 
-## Screens
+## Browser plan editor
 
-![Reviewing a drafted plan with its blockers](docs/screenshots/desktop-review.png)
-
-| Deliverable with acceptance evidence | Dependency map |
-| --- | --- |
-| ![Deliverable card](docs/screenshots/desktop-card.png) | ![Dependency map](docs/screenshots/desktop-map.png) |
-
-On a narrow screen:
-
-<img src="docs/screenshots/mobile-intake.png" alt="Mobile intake" width="200"> <img src="docs/screenshots/mobile-review.png" alt="Mobile plan review" width="200"> <img src="docs/screenshots/mobile-card.png" alt="Mobile deliverable" width="200"> <img src="docs/screenshots/mobile-map.png" alt="Mobile dependency map" width="200">
-
-## How it works
-
-![Brief sentences sorted into sections](docs/diagrams/triage.svg)
-![Blockers locking the handoff](docs/diagrams/gates.svg)
-![Deliverables lighting up in dependency order](docs/diagrams/order.svg)
-![Plan saved to JSON and restored](docs/diagrams/roundtrip.svg)
-
-Rust, compiled to WebAssembly, owns triage, editing, ordering, review, persistence format and export. TypeScript only presents it. See [architecture](docs/ARCHITECTURE.md) and [decisions](docs/adr/).
-
-```mermaid
-flowchart LR
-  Brief --> Triage --> Review[Editable plan and blockers] --> Handoff[Markdown and JSON]
-```
+The optional editor provides brief triage, plan editing, dependency review and Markdown export. [Browser architecture](docs/ARCHITECTURE.md) · [Triage benchmark](benchmarks/RESULT.md).
 
 ## Run and verify
 
@@ -63,37 +57,6 @@ npm run verify   # the single verification command
 ```
 
 `verify` runs formatting, warning-denied Clippy, Rust tests, the held-out measurement, release build, docs, RustSec and npm audits, WASM build, typecheck, lint, unit tests and browser journeys on desktop and mobile. It enforces the benchmark's safety rules; the accuracy-gain target was missed and is printed, not enforced. CI runs the same command and deploys `main` to GitHub Pages (repository setting: Pages source **GitHub Actions**).
-
-## Privacy and security
-
-- No server, account, analytics or third-party requests; a same-origin Content Security Policy is set.
-- Drafts live in this browser's `localStorage`. Export JSON to keep them; clearing site data deletes them.
-- Imported files are size-limited, version-checked and validated. A rejected file leaves the open plan unchanged.
-- Your text is shown as text, escaped in the packet, and never executed.
-
-## Limits
-
-- English cues only. Review every line of the draft.
-- "Measurable" is a wording heuristic (a number, or a word such as *test*, *log* or *demo*). It cannot tell whether evidence is good.
-- Delegation boundaries are instructions, not a sandbox.
-- Single user; two open tabs overwrite each other's draft. Undo history is lost on reload.
-- Escaping protects the document's structure; it cannot stop persuasive prose from influencing an agent. Read the packet before you hand it over.
-- `cargo audit` reports two unmaintained transitive crates (`bincode`, `chrono`) from the dependency tree; no known vulnerabilities at the time of writing.
-
-## Code inventory
-
-Handwritten lines, counted by newline:
-
-| Kind | Lines |
-| --- | --- |
-| Rust, production | 2012 |
-| Rust, tests | 706 |
-| TypeScript, presentation | 917 |
-| TypeScript, tests | 314 |
-| CSS | 151 |
-| Generated TypeScript contract | 233 |
-
-There is no handwritten application JavaScript (`eslint.config.js` is tool configuration). No code is vendored.
 
 ## License
 
